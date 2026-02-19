@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme 5 - Elegant Luxury - DarkGenui</title>
+    <style>
+        /* ============================================
+           THEME 5 - ELEGANT LUXURY
+           Premium gold accents, sophisticated design
+           ============================================ */
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --gold-dark: #b8941f;
+            --bronze: #cd7f32;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --bg-elevated: #242424;
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8b8;
+            --text-muted: #666666;
+            --border-color: #333333;
+            --shadow: 0 20px 60px rgba(0,0,0,0.5);
+            --radius: 4px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Georgia', 'Times New Roman', serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; }
+        
+        /* Luxe background pattern */
+        .luxe-bg { position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at top, rgba(212,175,55,0.05) 0%, transparent 50%), radial-gradient(ellipse at bottom, rgba(205,127,50,0.03) 0%, transparent 50%); }
+        .luxe-bg::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(212,175,55,0.02) 35px, rgba(212,175,55,0.02) 70px); }
+
+        /* Navigation */
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 1.25rem 2rem; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Georgia', serif; font-size: 1.5rem; font-weight: 400; color: var(--gold); text-decoration: none; letter-spacing: 3px; }
+        .nav-menu { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-link { color: var(--text-secondary); text-decoration: none; font-family: 'Georgia', serif; font-size: 0.95rem; transition: 0.3s; letter-spacing: 1px; }
+        .nav-link:hover { color: var(--gold); }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: var(--gold); transition: 0.3s; }
+
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 8rem 2rem 4rem; position: relative; }
+        .hero::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%); }
+        .hero-content { max-width: 800px; text-align: center; position: relative; z-index: 1; }
+        .hero-badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold); padding: 0.75rem 2rem; font-size: 0.85rem; font-weight: 400; margin-bottom: 2rem; letter-spacing: 4px; text-transform: uppercase; }
+        .hero-title { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 400; margin-bottom: 1.5rem; line-height: 1.2; letter-spacing: 2px; }
+        .hero-title span { color: var(--gold); font-style: italic; }
+        .hero-subtitle { font-family: 'Georgia', serif; font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 3rem; max-width: 550px; margin-left: auto; margin-right: auto; font-style: italic; }
+        .hero-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1.25rem 2.5rem; font-family: 'Georgia', serif; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: none; transition: 0.3s; letter-spacing: 1px; }
+        .btn-primary { background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%); color: #0a0a0a; box-shadow: 0 8px 30px rgba(212,175,55,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 50px rgba(212,175,55,0.4); }
+        .btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { border-color: var(--gold); background: rgba(212,175,55,0.05); }
+        .btn-large { padding: 1.5rem 3rem; font-size: 1rem; }
+
+        /* Divider */
+        .divider { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 3rem auto; }
+
+        /* Sections */
+        section { padding: 6rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-label { color: var(--gold); font-family: 'Georgia', serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 1.5rem; display: block; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 1rem; letter-spacing: 2px; }
+        .section-subtitle { color: var(--text-secondary); font-family: 'Georgia', serif; font-size: 1.1rem; max-width: 600px; margin: 0 auto; font-style: italic; }
+
+        /* Features */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .feature-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 3rem 2.5rem; transition: 0.4s; position: relative; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transition: 0.4s; opacity: 0; }
+        .feature-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: var(--shadow); }
+        .feature-card:hover::before { opacity: 1; width: 100px; }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
+        .feature-title { font-family: 'Georgia', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 1rem; letter-spacing: 1px; }
+        .feature-description { color: var(--text-secondary); font-family: 'Georgia', serif; line-height: 1.9; }
+
+        /* Stats */
+        .stats { background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(205,127,50,0.1) 100%); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; text-align: center; }
+        .stat-value { font-family: 'Georgia', serif; font-size: 3.5rem; font-weight: 400; color: var(--gold); margin-bottom: 0.5rem; }
+        .stat-label { font-size: 0.9rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Components */
+        .components { background: var(--bg-secondary); }
+        .components-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2.5rem; }
+        .component-group { background: var(--bg-card); border: 1px solid var(--border-color); padding: 2.5rem; }
+        .component-title { font-family: 'Georgia', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); letter-spacing: 1px; }
+        .button-group { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        .btn-small { padding: 0.75rem 1.5rem; font-size: 0.85rem; }
+        .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: #0a0a0a; }
+        .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .btn-outline:hover { background: var(--gold); color: #0a0a0a; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label { display: block; font-family: 'Georgia', serif; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-secondary); letter-spacing: 1px; }
+        .form-input { width: 100%; padding: 1rem 1.25rem; background: var(--bg-elevated); border: 1px solid var(--border-color); color: var(--text-primary); font-family: 'Georgia', serif; font-size: 1rem; transition: 0.3s; }
+        .form-input:focus { outline: none; border-color: var(--gold); }
+
+        /* Testimonials */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .testimonial-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 2.5rem; transition: 0.3s; }
+        .testimonial-card:hover { border-color: var(--gold); }
+        .testimonial-rating { color: var(--gold); font-size: 1.3rem; margin-bottom: 1.5rem; letter-spacing: 5px; }
+        .testimonial-text { font-family: 'Georgia', serif; color: var(--text-secondary); font-style: italic; margin-bottom: 2rem; line-height: 1.9; font-size: 1.05rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .author-avatar { width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%); display: flex; align-items: center; justify-content: center; font-family: 'Georgia', serif; font-weight: 400; font-size: 1.1rem; }
+        .author-info h4 { font-family: 'Georgia', serif; font-weight: 400; margin-bottom: 0.25rem; letter-spacing: 1px; }
+        .author-info p { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* Pricing */
+        .pricing { background: var(--bg-secondary); }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .pricing-card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 3rem 2.5rem; text-align: center; transition: 0.3s; position: relative; }
+        .pricing-card:hover { transform: translateY(-8px); border-color: var(--gold); }
+        .pricing-card.featured { border-color: var(--gold); box-shadow: 0 0 40px rgba(212,175,55,0.2); }
+        .pricing-card.featured::before { content: '✦ PREMIUM'; position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 0.75rem; letter-spacing: 3px; }
+        .pricing-name { font-family: 'Georgia', serif; font-size: 1rem; font-weight: 400; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem; }
+        .pricing-price { font-family: 'Georgia', serif; font-size: 3.5rem; font-weight: 400; color: var(--gold); margin: 1.5rem 0; }
+        .pricing-price span { font-size: 1rem; color: var(--text-secondary); letter-spacing: 0; }
+        .pricing-features { list-style: none; margin: 2.5rem 0; text-align: left; }
+        .pricing-features li { padding: 1rem 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); font-family: 'Georgia', serif; }
+        .pricing-features li.disabled { opacity: 0.4; text-decoration: line-through; }
+        .pricing-card .btn { width: 100%; margin-top: 2rem; }
+
+        /* CTA */
+        .cta { text-align: center; border-top: 1px solid var(--border-color); }
+        .cta-title { font-family: 'Georgia', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 1rem; letter-spacing: 2px; }
+        .cta-subtitle { color: var(--text-secondary); font-family: 'Georgia', serif; font-size: 1.15rem; max-width: 550px; margin: 0 auto 2.5rem; font-style: italic; }
+
+        /* Download */
+        .download-box { background: var(--bg-card); border: 1px solid var(--border-color); padding: 3.5rem; text-align: center; margin: 4rem auto; max-width: 700px; }
+        .download-title { font-family: 'Georgia', serif; font-size: 1.75rem; font-weight: 400; margin-bottom: 1rem; letter-spacing: 1px; }
+        .download-subtitle { color: var(--text-secondary); font-family: 'Georgia', serif; margin-bottom: 2.5rem; font-style: italic; }
+        .download-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+        /* Footer */
+        .footer { background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 4rem 2rem 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand p { color: var(--text-secondary); font-family: 'Georgia', serif; margin: 1.5rem 0; max-width: 300px; }
+        .social-links { display: flex; gap: 0.75rem; }
+        .social-link { width: 45px; height: 45px; background: var(--bg-card); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); text-decoration: none; transition: 0.3s; font-family: 'Georgia', serif; font-size: 0.85rem; }
+        .social-link:hover { border-color: var(--gold); color: var(--gold); }
+        .footer-column h4 { font-family: 'Georgia', serif; font-size: 0.9rem; font-weight: 400; margin-bottom: 1.5rem; letter-spacing: 2px; text-transform: uppercase; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; font-family: 'Georgia', serif; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-bottom { padding-top: 2.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .footer-bottom p { color: var(--text-muted); font-family: 'Georgia', serif; font-size: 0.9rem; }
+        .footer-legal { display: flex; gap: 2rem; }
+        .footer-legal a { color: var(--text-muted); text-decoration: none; font-family: 'Georgia', serif; }
+        .footer-legal a:hover { color: var(--gold); }
+
+        /* Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 2000; }
+        .modal-overlay.active { display: flex; }
+        .modal { background: var(--bg-card); border: 1px solid var(--border-color); padding: 3rem; max-width: 500px; width: 90%; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; }
+        .modal-title { font-family: 'Georgia', serif; font-size: 1.3rem; font-weight: 400; letter-spacing: 1px; }
+        .modal-close { background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; transition: 0.3s; }
+        .modal-close:hover { color: var(--gold); }
+        .modal-content { color: var(--text-secondary); font-family: 'Georgia', serif; line-height: 2; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { position: fixed; top: 70px; left: -100%; width: 100%; background: var(--bg-primary); flex-direction: column; padding: 2rem; border-bottom: 1px solid var(--border-color); }
+            .nav-menu.active { left: 0; }
+            .nav-toggle { display: flex; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .components-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="luxe-bg"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">DARKGENUI</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#components" class="nav-link">Components</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="../index.html" class="nav-link">Back</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Theme 5 — Elegant Luxury</span>
+            <h1 class="hero-title">Where <span>Elegance</span> Meets Excellence</h1>
+            <p class="hero-subtitle">A sophisticated dark theme with premium gold accents, designed for luxury brands and discerning professionals.</p>
+            <div class="hero-buttons">
+                <a href="#download" class="btn btn-primary btn-large">Download</a>
+                <a href="#components" class="btn btn-secondary btn-large">Explore</a>
+            </div>
+        </div>
+        <div class="divider"></div>
+    </section>
+
+    <section class="container" id="features">
+        <div class="section-header">
+            <span class="section-label">Features</span>
+            <h2 class="section-title">Crafted for Luxury</h2>
+            <p class="section-subtitle">Every detail refined to perfection for the most discerning clients.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">✦</span>
+                <h3 class="feature-title">Gold Accents</h3>
+                <p class="feature-description">Premium gold gradient system that exudes sophistication and luxury at every touchpoint.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">◈</span>
+                <h3 class="feature-title">Serif Typography</h3>
+                <p class="feature-description">Classic Georgia typeface for timeless elegance and exceptional readability.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">◇</span>
+                <h3 class="feature-title">Refined Animations</h3>
+                <p class="feature-description">Subtle, sophisticated transitions that enhance without overwhelming.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">✦</span>
+                <h3 class="feature-title">Premium Feel</h3>
+                <p class="feature-description">Design language that communicates exclusivity and high-end quality.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">◈</span>
+                <h3 class="feature-title">Luxury Layouts</h3>
+                <p class="feature-description">Generous whitespace and balanced compositions for a premium experience.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">◇</span>
+                <h3 class="feature-title">Bespoke Forms</h3>
+                <p class="feature-description">Elegantly styled form elements for sophisticated lead generation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-value">45+</div><div class="stat-label">Components</div></div>
+            <div class="stat-item"><div class="stat-value">100%</div><div class="stat-label">Responsive</div></div>
+            <div class="stat-item"><div class="stat-value">0</div><div class="stat-label">Dependencies</div></div>
+            <div class="stat-item"><div class="stat-value">Free</div><div class="stat-label">License</div></div>
+        </div>
+    </section>
+
+    <section class="components" id="components">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Components</span>
+                <h2 class="section-title">Elegant Elements</h2>
+            </div>
+            <div class="components-grid">
+                <div class="component-group">
+                    <h3 class="component-title">Buttons</h3>
+                    <div class="button-group">
+                        <button class="btn btn-primary">Primary</button>
+                        <button class="btn btn-secondary">Secondary</button>
+                        <button class="btn btn-gold">Gold</button>
+                        <button class="btn btn-outline">Outline</button>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-primary btn-small">Small</button>
+                        <button class="btn btn-outline btn-small">Small</button>
+                    </div>
+                </div>
+                <div class="component-group">
+                    <h3 class="component-title">Inquiry Form</h3>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" placeholder="Your distinguished name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-input" rows="3" placeholder="How may we assist you?"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-header">
+            <span class="section-label">Testimonials</span>
+            <h2 class="section-title">Client Testimonials</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-rating">★★★★★</div>
+                <p class="testimonial-text">"The epitome of digital luxury. This theme elevated our brand perception immeasurably."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">VW</div>
+                    <div class="author-info"><h4>Victoria Whitmore</h4><p>Luxury Hotel Group</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">★★★★★</div>
+                <p class="testimonial-text">"Sophistication personified. Our high-net-worth clients appreciate the refined aesthetic."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JP</div>
+                    <div class="author-info"><h4>James Pemberton</h4><p>Private Bank</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-rating">★★★★★</div>
+                <p class="testimonial-text">"Finally, a theme that understands luxury is in the details. Absolutely exquisite."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">CD</div>
+                    <div class="author-info"><h4>Charlotte Dubois</h4><p>Fashion House</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Pricing</span>
+                <h2 class="section-title">Membership Tiers</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Classic</h3>
+                    <div class="pricing-price">$0<span>/forever</span></div>
+                    <ul class="pricing-features">
+                        <li>All Core Components</li>
+                        <li>Responsive Design</li>
+                        <li>Documentation</li>
+                        <li>MIT License</li>
+                        <li class="disabled">Concierge Support</li>
+                        <li class="disabled">Bespoke Modifications</li>
+                    </ul>
+                    <button class="btn btn-secondary">Download</button>
+                </div>
+                <div class="pricing-card featured">
+                    <h3 class="pricing-name">Prestige</h3>
+                    <div class="pricing-price">$59<span>/lifetime</span></div>
+                    <ul class="pricing-features">
+                        <li>Everything in Classic</li>
+                        <li>Figma Source Files</li>
+                        <li>Premium Components</li>
+                        <li>Priority Support</li>
+                        <li>Commercial License</li>
+                        <li class="disabled">White Glove Service</li>
+                    </ul>
+                    <button class="btn btn-primary">Select Prestige</button>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Imperial</h3>
+                    <div class="pricing-price">$199<span>/lifetime</span></div>
+                    <ul class="pricing-features">
+                        <li>Everything in Prestige</li>
+                        <li>Unlimited Projects</li>
+                        <li>SCSS Source Files</li>
+                        <li>Concierge Support</li>
+                        <li>Custom Modifications</li>
+                        <li>White Label Rights</li>
+                    </ul>
+                    <button class="btn btn-secondary">Contact Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">Experience Excellence</h2>
+            <p class="cta-subtitle">Download Elegant Luxury and elevate your digital presence to new heights of sophistication.</p>
+            <div class="hero-buttons">
+                <a href="#download" class="btn btn-primary btn-large">Download Now</a>
+                <a href="../index.html" class="btn btn-secondary btn-large">View Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="download-box" id="download">
+            <h2 class="download-title">Download Theme 5</h2>
+            <p class="download-subtitle">Acquire the complete Elegant Luxury theme with all premium components and documentation.</p>
+            <div class="download-actions">
+                <button class="btn btn-primary btn-large" onclick="downloadTheme('theme5')">Download</button>
+                <button class="btn btn-secondary" onclick="openModal()">License</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../index.html" class="logo">DARKGENUI</a>
+                    <p>Premium dark themes for luxury brands and distinguished professionals.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">𝕏</a><a href="#" class="social-link">in</a><a href="#" class="social-link">IG</a>
+                    </div>
+                </div>
+                <div class="footer-column"><h4>Collection</h4><ul class="footer-links"><li><a href="../index.html">All Themes</a></li><li><a href="#">Prestige</a></li><li><a href="#">Complimentary</a></li></ul></div>
+                <div class="footer-column"><h4>Resources</h4><ul class="footer-links"><li><a href="../documentation.html">Documentation</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../support.html">Support</a></li></ul></div>
+                <div class="footer-column"><h4>Maison</h4><ul class="footer-links"><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 DarkGenui. All rights reserved.</p>
+                <div class="footer-legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="licenseModal">
+        <div class="modal">
+            <div class="modal-header"><h3 class="modal-title">License Agreement</h3><button class="modal-close" onclick="closeModal()">×</button></div>
+            <div class="modal-content"><p>Copyright © 2026 DarkGenui</p><br><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software.</p><br><p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.</p></div>
+        </div>
+    </div>
+
+    <script>
+        const navToggle = document.getElementById('navToggle'), navMenu = document.getElementById('navMenu');
+        navToggle.addEventListener('click', () => { navToggle.classList.toggle('active'); navMenu.classList.toggle('active'); });
+        document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => { navToggle.classList.remove('active'); navMenu.classList.remove('active'); }));
+        function openModal() { document.getElementById('licenseModal').classList.add('active'); }
+        function closeModal() { document.getElementById('licenseModal').classList.remove('active'); }
+        document.getElementById('licenseModal').addEventListener('click', e => { if (e.target === document.getElementById('licenseModal')) closeModal(); });
+        function downloadTheme(name) { const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name + '-elegant-luxury.html'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); alert('✦ Downloaded: ' + name + '-elegant-luxury.html'); }
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) { e.preventDefault(); const t = document.querySelector(this.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }));
+    </script>
+</body>
+</html>

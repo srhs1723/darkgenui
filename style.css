@@ -1,0 +1,836 @@
+/* Dark Mode Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: #bb86fc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #9965f4;
+}
+
+/* Placeholder Banner */
+.placeholder-banner {
+    background: linear-gradient(135deg, #1f1f1f 0%, #2d2d2d 100%);
+    border-bottom: 2px solid #bb86fc;
+    padding: 1rem 2rem;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #bb86fc;
+    letter-spacing: 0.5px;
+}
+
+/* Theme Grid */
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Card Layout */
+.card {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #333;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(187, 134, 252, 0.2);
+    border-color: #bb86fc;
+}
+
+.card-image {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 3rem;
+}
+
+.card-content {
+    padding: 1.25rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.card-description {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    margin-bottom: 1rem;
+}
+
+/* View Button */
+.view-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #bb86fc 0%, #9965f4 100%);
+    color: #121212;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.view-btn:hover {
+    background: linear-gradient(135deg, #9965f4 0%, #bb86fc 100%);
+    color: #121212;
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(187, 134, 252, 0.4);
+}
+
+/* Navigation */
+.nav {
+    background-color: #1e1e1e;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #333;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav a {
+    color: #a0a0a0;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.nav a:hover {
+    background-color: #333;
+    color: #bb86fc;
+}
+
+/* Main Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #bb86fc;
+    margin-bottom: 1rem;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: #a0a0a0;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Content Section */
+.content-section {
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid #333;
+}
+
+.content-section h2 {
+    color: #bb86fc;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.content-section p {
+    color: #a0a0a0;
+    margin-bottom: 1rem;
+}
+
+/* Back Link */
+.back-link {
+    display: inline-block;
+    margin: 2rem 0;
+    padding: 0.75rem 1.5rem;
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    color: #bb86fc;
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background-color: #3d3d3d;
+    color: #9965f4;
+}
+
+/* Footer */
+.footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #333;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.footer p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .theme-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .nav ul {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .placeholder-banner {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* ============================================
+   THEME-SPECIFIC STYLES (Theme 1-22)
+   ============================================ */
+
+/* Theme 1 - Vibrant Modern */
+.theme-1 .hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.theme-1 .hero-title {
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+.theme-1 .accent-box {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 1rem 0;
+}
+
+/* Theme 2 - Minimalist Clean */
+.theme-2 .hero-section {
+    background: #1a1a1a;
+    padding: 5rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+.theme-2 .hero-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 3px;
+}
+.theme-2 .minimal-card {
+    background: #252525;
+    border: 1px solid #333;
+    padding: 2rem;
+    margin: 1rem 0;
+}
+
+/* Theme 3 - Corporate Professional */
+.theme-3 .hero-section {
+    background: linear-gradient(180deg, #1a2a3a 0%, #2d3e50 100%);
+    padding: 4rem 2rem;
+}
+.theme-3 .hero-title {
+    font-size: 2.8rem;
+    color: #4fc3f7;
+    font-weight: 700;
+}
+.theme-3 .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+.theme-3 .stat-box {
+    background: #2d3e50;
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Theme 4 - Creative Portfolio */
+.theme-4 .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-4 .gallery-item {
+    aspect-ratio: 1;
+    background: linear-gradient(45deg, #ff6b6b, #feca57);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+.theme-4 .portfolio-header {
+    background: #1a1a1a;
+    padding: 3rem;
+    text-align: center;
+}
+
+/* Theme 5 - Elegant Luxury */
+.theme-5 .hero-section {
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-5 .hero-title {
+    font-size: 3rem;
+    color: #d4af37;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+}
+.theme-5 .luxury-divider {
+    width: 100px;
+    height: 2px;
+    background: #d4af37;
+    margin: 2rem auto;
+}
+
+/* Theme 6 - Tech Startup */
+.theme-6 .hero-section {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 100%);
+    padding: 4rem 2rem;
+}
+.theme-6 .hero-title {
+    font-size: 2.8rem;
+    color: #00d9ff;
+}
+.theme-6 .feature-row {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.theme-6 .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #00d9ff, #0099cc);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Theme 7 - E-commerce */
+.theme-7 .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+}
+.theme-7 .product-card {
+    background: #252525;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.theme-7 .product-image {
+    height: 150px;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+.theme-7 .banner-sale {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    padding: 1rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Theme 8 - Blog Content */
+.theme-8 .article-list {
+    padding: 2rem;
+}
+.theme-8 .article-card {
+    background: #252525;
+    margin: 1rem 0;
+    padding: 1.5rem;
+    border-left: 4px solid #ff9a9e;
+}
+.theme-8 .article-meta {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+.theme-8 .blog-header {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    padding: 3rem;
+    color: #333;
+}
+
+/* Theme 9 - Photography */
+.theme-9 .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    padding: 1rem;
+}
+.theme-9 .photo-item {
+    aspect-ratio: 4/3;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 4px;
+    transition: transform 0.3s;
+}
+.theme-9 .photo-item:hover {
+    transform: scale(1.05);
+}
+.theme-9 .photographer-intro {
+    background: #000;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+/* Theme 10 - SaaS Product */
+.theme-10 .hero-section {
+    background: linear-gradient(135deg, #1cb5e0 0%, #000851 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-10 .cta-button {
+    background: #00d9ff;
+    color: #000;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 1rem;
+}
+.theme-10 .pricing-tier {
+    background: #252525;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid transparent;
+}
+.theme-10 .pricing-tier.featured {
+    border-color: #00d9ff;
+}
+
+/* Theme 11 - Restaurant */
+.theme-11 .hero-section {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                linear-gradient(135deg, #8b4513, #cd853f);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.theme-11 .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-11 .menu-item {
+    background: #2a1810;
+    padding: 1rem;
+    border-radius: 8px;
+    border-bottom: 2px solid #cd853f;
+}
+.theme-11 .chef-special {
+    background: linear-gradient(135deg, #d2691e, #ff8c00);
+    padding: 1rem;
+    text-align: center;
+}
+
+/* Theme 12 - Fitness */
+.theme-12 .hero-section {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.theme-12 .hero-title {
+    font-size: 3rem;
+    color: #fff;
+    font-style: italic;
+    font-weight: 900;
+}
+.theme-12 .class-schedule {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-12 .class-card {
+    background: #2a1a1a;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #ff416c;
+}
+
+/* Theme 13 - Medical */
+.theme-13 .hero-section {
+    background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.theme-13 .hero-title {
+    color: #fff;
+    font-size: 2.5rem;
+}
+.theme-13 .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-13 .service-card {
+    background: #1a3a3a;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+.theme-13 .appointment-btn {
+    background: #71b280;
+    color: #fff;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* Theme 14 - Education */
+.theme-14 .hero-section {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.theme-14 .course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-14 .course-card {
+    background: #2a1a2a;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-top: 4px solid #f5576c;
+}
+.theme-14 .enroll-btn {
+    background: #f5576c;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+/* Theme 15 - Real Estate */
+.theme-15 .hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                linear-gradient(135deg, #2c3e50, #3498db);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-15 .property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+}
+.theme-15 .property-card {
+    background: #252525;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.theme-15 .property-image {
+    height: 180px;
+    background: linear-gradient(135deg, #3498db, #2c3e50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+/* Theme 16 - Music */
+.theme-16 .hero-section {
+    background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-16 .hero-title {
+    font-size: 3.5rem;
+    color: #fff;
+    font-weight: 900;
+}
+.theme-16 .album-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-16 .album-cover {
+    aspect-ratio: 1;
+    background: linear-gradient(45deg, #833ab4, #fd1d1d);
+    border-radius: 8px;
+}
+.theme-16 .tour-dates {
+    background: #1a0a1a;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+/* Theme 17 - Travel */
+.theme-17 .hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                linear-gradient(135deg, #11998e, #38ef7d);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-17 .destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-17 .destination-card {
+    position: relative;
+    height: 250px;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.theme-17 .destination-name {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Theme 18 - Fashion */
+.theme-18 .hero-section {
+    background: linear-gradient(135deg, #ee9ca7 0%, #ffdde1 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-18 .hero-title {
+    font-size: 3rem;
+    color: #333;
+    font-family: 'Didot', 'Georgia', serif;
+}
+.theme-18 .lookbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-18 .lookbook-item {
+    aspect-ratio: 3/4;
+    background: linear-gradient(45deg, #ee9ca7, #ffdde1);
+    border-radius: 4px;
+}
+.theme-18 .fashion-quote {
+    font-style: italic;
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 3rem;
+    color: #ffdde1;
+}
+
+/* Theme 19 - Gaming */
+.theme-19 .hero-section {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid #00ff88;
+}
+.theme-19 .hero-title {
+    font-size: 3.5rem;
+    color: #00ff88;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+.theme-19 .game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-19 .game-card {
+    background: #1a1a2e;
+    border: 2px solid #00ff88;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.theme-19 .game-image {
+    height: 150px;
+    background: linear-gradient(135deg, #00ff88, #0099ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+/* Theme 20 - Non-Profit */
+.theme-20 .hero-section {
+    background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.theme-20 .hero-title {
+    color: #fff;
+    font-size: 2.8rem;
+}
+.theme-20 .impact-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 2rem;
+}
+.theme-20 .stat-card {
+    background: #1a2a1a;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+}
+.theme-20 .donate-btn {
+    background: #56ab2f;
+    color: #fff;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    display: inline-block;
+    margin: 2rem 0;
+}
+
+/* Theme 21 - Personal Brand */
+.theme-21 .hero-section {
+    background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-21 .profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    margin: 0 auto 2rem;
+    border: 4px solid #4b6cb7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+.theme-21 .skill-bars {
+    padding: 2rem;
+}
+.theme-21 .skill-item {
+    margin: 1rem 0;
+}
+.theme-21 .skill-bar {
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.theme-21 .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    border-radius: 4px;
+}
+
+/* Theme 22 - Agency */
+.theme-22 .hero-section {
+    background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+}
+.theme-22 .hero-title {
+    font-size: 3.5rem;
+    color: #fff;
+    font-weight: 900;
+}
+.theme-22 .service-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 2rem;
+}
+.theme-22 .service-card {
+    background: #2a1a10;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #fc4a1a;
+}
+.theme-22 .client-logos {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    flex-wrap: wrap;
+}
+.theme-22 .client-logo {
+    width: 100px;
+    height: 60px;
+    background: #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
